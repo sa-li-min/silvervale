@@ -11,7 +11,7 @@ body{background:#1a2e1a;font-family:system-ui,Arial,sans-serif}
 .bar{height:10px;border-radius:99px;background:#ddd;overflow:hidden}.fill{height:100%;transition:.3s}
 .card{border:2px solid #8b5a2b;border-radius:14px;background:#fff}
 .btn{border-radius:12px;font-weight:800;padding:10px 8px;text-align:center;cursor:pointer}
-.map-area{position:absolute;border:2px solid #fff;border-radius:12px;color:#fff;font-weight:900;text-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3);font-size:13px}
+.map-area{position:absolute;border:2px solid #fff;border-radius:12px;color:#fff;font-weight:900;text-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.4);font-size:12px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.8);background:rgba(0,0,0,.25)}
 input,select{border:2px solid #c9b78a;border-radius:10px;padding:9px;width:100%;background:#fff}
 .tab{flex:1;padding:12px;text-align:center;font-weight:900;cursor:pointer;background:#e8dcc0;color:#5a3d16}
 .tab.on{background:#5a7a2a;color:#fff}
@@ -19,7 +19,6 @@ input,select{border:2px solid #c9b78a;border-radius:10px;padding:9px;width:100%;
 </head>
 <body>
 <div class="game" id="app">
-<!-- TOP BAR -->
 <div class="bg-[#3a5a22] text-white p-3 sticky top-0 z-40">
 <div class="flex justify-between items-center"><b class="text-lg">🌿 SILVERVALE</b><b class="bg-yellow-400 text-black px-3 py-1 rounded-full text-sm">🪙 <span id="silver">0</span> Silver</b></div>
 <div class="mt-2 text-xs flex justify-between"><span>Level <b id="lvl">1</b></span><span><span id="xpTxt">0</span> / <span id="xpNeed">100</span> XP</span></div>
@@ -29,25 +28,19 @@ input,select{border:2px solid #c9b78a;border-radius:10px;padding:9px;width:100%;
 <div id="tutorialBox" class="mt-2 bg-yellow-100 text-black text-xs p-2 rounded-lg font-bold"></div>
 </div>
 
-<!-- TABS CONTENT -->
 <div id="viewMap">
-<!-- MAP -->
 <div class="p-3">
-<div class="relative rounded-2xl overflow-hidden border-4 border-[#8b5a2b] h-[300px] bg-[#7cb342]">
-<div class="absolute inset-0" style="background:linear-gradient(180deg,#a5d6a7 0%,#8bc34a 45%,#4fc3f7 100%)"></div>
-<div class="absolute left-2 top-2 text-4xl">🌲🌲</div><div class="absolute right-2 top-8 text-3xl">⛰️</div>
-<div class="absolute left-2 bottom-10 text-3xl">🌾</div><div class="absolute bottom-1 left-0 right-0 text-center text-3xl">🌊🌊🌊</div>
-<div class="map-area bg-green-700 left-2 top-[68px] w-[105px] h-[68px]" onclick="openPanel('Ladang')">🌾<br>LADANG</div>
-<div class="map-area bg-amber-700 left-1/2 -translate-x-1/2 top-[105px] w-[110px] h-[68px]" onclick="openPanel('Bandar')">🏘️<br>BANDAR / BURSA</div>
-<div class="map-area bg-green-900 left-2 top-[5px] w-[105px] h-[55px]" onclick="openPanel('Hutan')">🌲<br>HUTAN</div>
-<div class="map-area bg-stone-600 right-2 top-[5px] w-[105px] h-[55px]" onclick="openPanel('Lombong')">⛏️<br>LOMBONG</div>
-<div class="map-area bg-blue-600 left-1/2 -translate-x-1/2 bottom-[5px] w-[130px] h-[55px]" onclick="openPanel('Laut')">🎣<br>LAUT</div>
+<div class="relative rounded-2xl overflow-hidden border-4 border-[#8b5a2b] shadow-lg">
+<img src="silvervale-map.jpg" alt="Map Silvervale" class="w-full block aspect-[9/16] object-cover">
+<div class="map-area left-[3%] top-[2%] w-[42%] h-[16%]" onclick="openPanel('Hutan')">🌲<br>HUTAN</div>
+<div class="map-area right-[3%] top-[2%] w-[42%] h-[16%]" onclick="openPanel('Lombong')">⛏️<br>LOMBONG</div>
+<div class="map-area left-[3%] top-[38%] w-[38%] h-[15%]" onclick="openPanel('Ladang')">🌾<br>LADANG</div>
+<div class="map-area left-1/2 -translate-x-1/2 top-[46%] w-[42%] h-[14%]" onclick="openPanel('Bandar')">🏘️<br>BANDAR / BURSA</div>
+<div class="map-area left-1/2 -translate-x-1/2 bottom-[2%] w-[52%] h-[13%]" onclick="openPanel('Laut')">🎣<br>LAUT</div>
 </div>
 <p class="text-center text-xs mt-1 text-stone-600">Tekan tempat di map untuk buka panel. Map masih nampak di belakang.</p>
 </div>
-<!-- PANEL -->
 <div id="panel" class="mx-3 mb-3 card p-3 hidden"></div>
-<!-- SLOTS -->
 <div class="px-3">
 <div class="flex justify-between items-center"><h2 class="font-black text-lg">👥 Karakter Saya</h2><button onclick="resetGame()" class="text-xs bg-red-100 px-2 py-1 rounded-lg">Set Semula</button></div>
 <div id="slots" class="space-y-3 mt-2"></div>
@@ -78,14 +71,12 @@ input,select{border:2px solid #c9b78a;border-radius:10px;padding:9px;width:100%;
 </div>
 </div>
 
-<!-- BOTTOM TABS -->
 <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] flex border-t-4 border-[#8b5a2b] z-50">
 <div class="tab on" id="tabMap" onclick="showTab('Map')">🗺️<br>Map</div>
 <div class="tab" id="tabBeg" onclick="showTab('Beg')">🎒<br>Beg</div>
 <div class="tab" id="tabBursa" onclick="showTab('Bursa')">🏦<br>Bursa</div>
 </div>
 
-<!-- MODALS -->
 <div id="pickModal" class="fixed inset-0 bg-black/70 z-[60] hidden items-center justify-center p-4"><div class="bg-white w-full max-w-[400px] rounded-2xl p-4"><h2 class="font-black text-center text-lg">Pilih 1 Karakter</h2><p class="text-center text-xs">Pilih 1 dari 3 kad rawak.</p><div id="pickCards" class="grid grid-cols-1 gap-2 mt-3"></div></div></div>
 <div id="popup" class="fixed inset-0 bg-black/70 z-[70] hidden items-center justify-center p-4"><div class="bg-white rounded-2xl p-5 text-center max-w-[350px] w-full"><div class="text-5xl">🎉</div><h2 id="popupTitle" class="font-black text-xl mt-2"></h2><p id="popupMsg" class="mt-1"></p><button onclick="closePopup()" class="btn bg-green-600 text-white w-full mt-3">OK</button></div></div>
 
@@ -111,14 +102,12 @@ function showPopup(t,m){document.getElementById("popupTitle").innerText=t;docume
 function closePopup(){let p=document.getElementById("popup");p.classList.add("hidden");p.classList.remove("flex")}
 function checkTutorial(){if(S.tutorialDone)return; if(S.tutorialStep===4){S.tutorialDone=true;S.silver+=100;showPopup("Tutorial Siap!","Tahniah! Kamu dapat +100 Silver. Sekarang bebas main sendiri.");} save(); render()}
 function regen(){let now=Date.now(),pass=Math.floor((now-S.lastStam)/(3*60*1000)); if(pass>0){S.stamina=Math.min(100,S.stamina+pass);S.lastStam+=pass*3*60*1000;save()}}
-function openPick(slot){pendingSlot=slot; let pool=[...CHARS]; // pastikan Petani Padi ada untuk Tutorial Step 1
-let opts=[CHARS[0]]; while(opts.length<3){let c=pool[Math.floor(Math.random()*pool.length)]; if(!opts.find(x=>x.id===c.id)) opts.push(c)} pickOptions=opts;
+function openPick(slot){pendingSlot=slot; let pool=[...CHARS]; let opts=[CHARS[0]]; while(opts.length<3){let c=pool[Math.floor(Math.random()*pool.length)]; if(!opts.find(x=>x.id===c.id)) opts.push(c)} pickOptions=opts;
 document.getElementById("pickCards").innerHTML=opts.map((c,i)=>`<div class="card p-3"><div class="flex justify-between"><b>${c.emoji} ${c.name}</b><span class="text-xs bg-green-100 px-2 py-1 rounded-full">${c.dur}</span></div><p class="text-sm mt-1">${c.aksi} • ${c.yield} ${c.item} • Lantai Bot ${c.floor} Silver</p>${c.id===6?`<p class="text-xs">Resepi: 50 Jagung = 20 Roti</p>`:""}<button onclick="pickChar(${i})" class="btn bg-green-600 text-white w-full mt-2">Pilih Karakter Ini</button></div>`).join("");
 let m=document.getElementById("pickModal");m.classList.remove("hidden");m.classList.add("flex")}
 function pickChar(i){let c=pickOptions[i]; S.slots[pendingSlot-1]={charId:c.id,endAt:0,siram:false,started:false}; save(); document.getElementById("pickModal").classList.add("hidden"); document.getElementById("pickModal").classList.remove("flex"); render(); if(pendingSlot===1 && !S.tutorialDone) alert("Tutorial: Tekan Tanam pada Petani Padi di Ladang!")}
 function buySlot(n){let price=n===2?500:1000; if(S.slots[n-1])return alert("Slot sudah ada!"); if(S.silver<price)return alert("Silver tak cukup! Perlu "+price+" Silver."); S.silver-=price; save(); openPick(n)}
 function openPanel(place){currentPanel=place; let el=document.getElementById("panel"); el.classList.remove("hidden"); let mapChars={Ladang:[1,2],Bandar:[6],Hutan:[5],Lombong:[4],Laut:[3]}; let desc={Ladang:"Kawasan tanaman padi & jagung.",Bandar:"Bandar & Bursa. Tukang Roti ada di sini.",Hutan:"Kawasan pembalakan kayu.",Lombong:"Kawasan gali besi.",Laut:"Kawasan pasang jala."};
-let owned=S.slots.map((s,idx)=>s?{...s,slot:idx+1}:null).filter(Boolean);
 el.innerHTML=`<div class="flex justify-between"><b>📍 ${place}</b><button onclick="document.getElementById('panel').classList.add('hidden')">Tutup ✕</button></div><p class="text-sm">${desc[place]}</p><div class="text-xs mt-1 bg-blue-50 p-2 rounded-lg">Karakter di sini: ${CHARS.filter(c=>mapChars[place].includes(c.id)).map(c=>c.name).join(", ")}</div>${place==="Bandar"?`<button onclick="showTab('Bursa')" class="btn bg-amber-500 w-full mt-2">Pergi Ke Bursa ➜</button>`:""}<p class="text-xs mt-2 text-stone-500">Karakter kamu ada di bawah. Tekan Tanam / Craft.</p>`; window.scrollTo({top:300,behavior:"smooth"})}
 function startPlant(slotIdx){let s=S.slots[slotIdx]; if(!s||s.started)return; let c=charById(s.charId); if(c.id===6)return; s.started=true; s.endAt=Date.now()+c.mins*60*1000; s.siram=false; save(); render(); if(!S.tutorialDone && S.tutorialStep===1 && c.id===1){S.tutorialStep=2; save(); render();}}
 function siram(slotIdx){let s=S.slots[slotIdx]; if(!s||!s.started||s.siram)return alert("Siram hanya semasa tanaman sedang tumbuh."); regen(); if(S.stamina<5)return alert("Stamina tak cukup!"); S.stamina-=5; s.siram=true; save(); render()}
@@ -128,23 +117,16 @@ function craft(slotIdx){let s=S.slots[slotIdx]; if(!s||charById(s.charId).id!==6
 function sellToBot(){let item=document.getElementById("botItem").value, qty=parseInt(document.getElementById("botQty").value||0); if(qty<=0)return alert("Jumlah tak sah"); if(S.inv[item]<qty)return alert("Barang dalam beg tak cukup!"); let gross=qty*FLOOR[item], tax=Math.floor(gross*0.02), net=gross-tax; S.inv[item]-=qty; S.silver+=net; S.tx.unshift({item,qty,price:FLOOR[item],type:"Jual Kat Bot",time:new Date().toLocaleTimeString("ms-MY")}); S.tx=S.tx.slice(0,50); addXP(5); checkTutorialSell(item,qty); save(); render(); alert("Bot beli "+qty+" "+item+" • +"+net+" Silver (selepas cukai 2%) • +5 XP")}
 function checkTutorialSell(item,qty){if(!S.tutorialDone && S.tutorialStep===3 && item==="Padi" && qty>=10){S.tutorialStep=4; checkTutorial()}}
 function placeOrder(side){let item=document.getElementById("ordItem").value, qty=parseInt(document.getElementById("ordQty").value||0), price=parseInt(document.getElementById("ordPrice").value||0); if(qty<=0||price<=0)return alert("Jumlah / harga tak sah"); if(side==="JUAL"){if(S.inv[item]<qty)return alert("Barang tak cukup!"); S.inv[item]-=qty; S.orders.push({side:"JUAL",item,qty,price,lockedItem:qty});} else {let total=qty*price; if(S.silver<total)return alert("Silver tak cukup! Perlu "+total); S.silver-=total; S.orders.push({side:"BELI",item,qty,price,lockedSilver:total});} save(); matchOrders(); render(); alert("Order diletak & barang / Silver dikunci.")}
-function matchOrders(){let changed=true; while(changed){changed=false; for(let si=0;si<S.orders.length;si++){let sell=S.orders[si]; if(!sell||sell.side!=="JUAL")continue; for(let bi=0;bi<S.orders.length;bi++){let buy=S.orders[bi]; if(!buy||buy.side!=="BELI")continue; if(buy.item!==sell.item)continue; if(buy.price>=sell.price){let q=Math.min(sell.qty,buy.qty); let gross=q*sell.price, tax=Math.floor(gross*0.02), net=gross-tax; S.silver+=net; S.inv[buy.item]+=q; // buyer locked silver refund difference + seller tax handled: buyer paid buy.price, seller gets sell.price - tax, refund diff
-let refund=q*(buy.price-sell.price); S.silver+=0; // in single-player, buyer is same player, net effect: already deducted buy.price, add back refund via silver adjustment below
-S.silver+=refund; // actually buyer is player, so refund goes back to same wallet
-S.tx.unshift({item:sell.item,qty:q,price:sell.price,type:"Match Bursa",time:new Date().toLocaleTimeString("ms-MY")}); S.tx=S.tx.slice(0,50); sell.qty-=q; buy.qty-=q; buy.lockedSilver-=q*buy.price; if(sell.qty===0)S.orders.splice(si,1); if(buy.qty===0)S.orders.splice(bi,1); addXP(5); if(sell.item==="Padi"||buy.item==="Padi")checkTutorialSell("Padi",q); changed=true; break;}} if(changed)break;}}}
+function matchOrders(){let changed=true; while(changed){changed=false; for(let si=0;si<S.orders.length;si++){let sell=S.orders[si]; if(!sell||sell.side!=="JUAL")continue; for(let bi=0;bi<S.orders.length;bi++){let buy=S.orders[bi]; if(!buy||buy.side!=="BELI")continue; if(buy.item!==sell.item)continue; if(buy.price>=sell.price){let q=Math.min(sell.qty,buy.qty); let gross=q*sell.price, tax=Math.floor(gross*0.02), net=gross-tax; S.silver+=net; S.inv[buy.item]+=q; let refund=q*(buy.price-sell.price); S.silver+=refund; S.tx.unshift({item:sell.item,qty:q,price:sell.price,type:"Match Bursa",time:new Date().toLocaleTimeString("ms-MY")}); S.tx=S.tx.slice(0,50); sell.qty-=q; buy.qty-=q; buy.lockedSilver-=q*buy.price; if(sell.qty===0)S.orders.splice(si,1); if(buy.qty===0)S.orders.splice(bi,1); addXP(5); if(sell.item==="Padi"||buy.item==="Padi")checkTutorialSell("Padi",q); changed=true; break;}} if(changed)break;}}}
 function showTab(t){["Map","Beg","Bursa"].forEach(x=>{document.getElementById("view"+x).classList.toggle("hidden",x!==t); document.getElementById("tab"+x).classList.toggle("on",x===t)}); render()}
 function resetGame(){if(confirm("Padam semua data & mula baru?")){localStorage.removeItem("silvervale_mvp_v1"); load(); render(); location.reload()}}
 function render(){regen(); document.getElementById("silver").innerText=S.silver; document.getElementById("lvl").innerText=S.level; document.getElementById("xpTxt").innerText=S.xp; document.getElementById("xpNeed").innerText=S.level>=10?"MAX":xpNeedFor(S.level); document.getElementById("xpBar").style.width=Math.min(100,S.xp/xpNeedFor(S.level)*100)+"%"; document.getElementById("stamTxt").innerText=S.stamina; document.getElementById("stamBar").style.width=S.stamina+"%";
 let tut=S.tutorialDone?"✅ Tutorial Siap! Bebas main sendiri.":S.tutorialStep===1?"📌 Tutorial Step 1: Tanam Padi":S.tutorialStep===2?"📌 Tutorial Step 2: Tunggu timer habis & Tekan Tuai":S.tutorialStep===3?"📌 Tutorial Step 3: Jual 10 Padi kat Bursa (guna Jual Kat Bot / Letak Jual)":"📌 Tutorial Siap!";
 document.getElementById("tutorialBox").innerText=tut;
-// slots
 document.getElementById("slots").innerHTML=S.slots.map((s,i)=>{if(!s)return `<div class="card p-3 text-center bg-stone-100"><b>Slot ${i+1} - Kosong</b><p class="text-xs">${i===0?"Percuma":i===1?"500 Silver":"1000 Silver"}</p><button onclick="buySlot(${i+1})" class="btn ${i===0?"bg-green-600 text-white":"bg-amber-500"} w-full mt-2">${i===0?"Pilih Karakter (Percuma)":"Beli Slot "+(i+1)+" - "+(i===1?500:1000)+" Silver"}</button></div>`; let c=charById(s.charId); let left=s.started?Math.max(0,s.endAt-Date.now()):0; let done=s.started&&left<=0;
 return `<div class="card p-3"><div class="flex justify-between"><b>${c.emoji} ${c.name}</b><span class="text-xs bg-green-100 px-2 rounded-full">Slot ${i+1}</span></div><p class="text-xs mt-1">${c.aksi} • ${c.dur} • Hasil ${c.yield} ${c.item} ${s.siram?"• Siram +10% ✅":""}</p>${c.id===6?`<p class="text-xs">Resepi: 50 Jagung = 20 Roti • Lantai Bot 8 Silver</p><button onclick="craft(${i})" class="btn bg-amber-500 w-full mt-2">🍞 Craft Roti (50 Jagung)</button><p class="text-xs mt-1">Jagung dalam beg: ${S.inv.Jagung}</p>`:s.started?`<div class="bg-stone-100 rounded-lg p-2 mt-2 text-center"><b class="text-lg">${done?"✅ SIAP!":fmt(left)}</b><p class="text-xs">${done?"Tekan Tuai sekarang":"Sedang tumbuh..."}</p></div>${done?`<button onclick="harvest(${i})" class="btn bg-green-600 text-white w-full mt-2">🌾 Tuai (+20 XP)</button>`:`<div class="grid grid-cols-2 gap-2 mt-2"><button onclick="siram(${i})" class="btn bg-blue-500 text-white" ${s.siram?"disabled":""}>💧 Siram (5 Stamina)</button><button onclick="finishNow(${i})" class="btn bg-red-500 text-white">[TEST: Siapkan Segera]</button></div>`}`:`<button onclick="startPlant(${i})" class="btn bg-green-600 text-white w-full mt-2">🌱 ${c.aksi}</button>`}</div>`}).join("");
-document.getElementById("buySlots").innerHTML="";
-// beg
 document.getElementById("begList").innerHTML=ITEMS.map(it=>`<div class="card p-3 text-center"><div class="text-2xl">${it==="Padi"?"🌾":it==="Jagung"?"🌽":it==="Ikan"?"🐟":it==="Besi"?"🪨":it==="Kayu"?"🪵":"🍞"}</div><b>${it}</b><p>${S.inv[it]} biji</p><p class="text-xs">Lantai Bot: ${FLOOR[it]} Silver</p></div>`).join("");
 document.getElementById("allTx").innerHTML=S.tx.length?S.tx.slice(0,20).map(t=>`<div class="card p-2 flex justify-between"><span>${t.type} • ${t.qty} ${t.item}</span><b>${t.price} Silver</b></div>`).join(""):"<p class='text-sm'>Tiada transaksi lagi.</p>";
-// bursa
 document.getElementById("bursaList").innerHTML=ITEMS.map(it=>{let txs=S.tx.filter(t=>t.item===it); let last=txs[0]?txs[0].price:FLOOR[it]; let sells=S.orders.filter(o=>o.side==="JUAL"&&o.item===it); let buys=S.orders.filter(o=>o.side==="BELI"&&o.item===it); let bestAsk=sells.length?Math.min(...sells.map(o=>o.price)):"-"; let bestBid=buys.length?Math.max(...buys.map(o=>o.price)):"-"; return `<div class="card p-3"><div class="flex justify-between"><b>${it}</b><span class="text-xs bg-yellow-100 px-2 py-1 rounded-full">Lantai: ${FLOOR[it]}</span></div><div class="grid grid-cols-3 gap-2 text-center text-xs mt-2"><div class="bg-stone-100 p-2 rounded-lg">Harga Terakhir<br><b>${last}</b></div><div class="bg-green-100 p-2 rounded-lg">Best Bid<br><b>${bestBid}</b></div><div class="bg-red-100 p-2 rounded-lg">Best Ask<br><b>${bestAsk}</b></div></div><p class="text-xs mt-2 font-bold">10 Transaksi Terakhir - ${it}</p>${txs.slice(0,10).map(t=>`<div class="flex justify-between text-xs border-b py-1"><span>${t.type} - ${t.qty} biji</span><span>${t.price} Silver • ${t.time||""}</span></div>`).join("")||"<p class='text-xs'>Tiada lagi.</p>"}</div>`}).join("");
 document.getElementById("myOrders").innerHTML=S.orders.length?S.orders.map(o=>`<div>${o.side} • ${o.qty} ${o.item} @ ${o.price} Silver ${o.side==="JUAL"?"(Barang dikunci)":"(Silver dikunci)"}</div>`).join(""):"Tiada order aktif.";
 save()}
