@@ -13,35 +13,50 @@ body{font-family:system-ui; background:#0f172a; color:white; max-width:430px; ma
 .btn3{background:#334155; color:white; padding:8px; border-radius:10px}
 .tab-active{background:#22c55e!important; color:black!important}
 input{background:#0f172a; border:1px solid #334155; border-radius:10px; padding:8px; width:100%; color:white}
+/* MAP HOTSPOT */
+.hotspot{position:absolute; border:2px solid white; border-radius:9999px; background:rgba(0,0,0,0.55); font-size:11px; font-weight:700; padding:6px 8px; cursor:pointer; animation:pulse 1.5s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.hotspot.active{background:#22c55e; color:black; border-color:#22c55e}
 </style>
 </head>
 <body class="pb-6">
 <div class="sticky top-0 z-20 bg-slate-900 p-3 border-b border-slate-700">
 <div class="flex justify-between text-sm font-bold"><span>💰 <span id="silver">0</span> Silver</span><span>⭐ Lv <span id="level">1</span></span><span>⚡ <span id="stamina">100</span>/100</span></div>
 <div class="w-full bg-slate-700 h-2 rounded mt-2"><div id="xpbar" class="bg-yellow-400 h-2 rounded" style="width:0%"></div></div>
-<div class="text-[11px] mt-1">XP <span id="xp">0</span> / <span id="xpneed">100</span> | Beg: <span id="begCount">0</span> item</div>
+<div class="text-[11px] mt-1">XP <span id="xp">0</span> / <span id="xpneed">100</span> | Beg: <span id="begCount">0</span> item | Lokasi: <b id="curZone">Semua</b></div>
 </div>
 <div class="flex gap-2 p-3">
 <button onclick="showTab('map')" id="tab-map" class="btn3 flex-1 tab-active">🗺️ Map</button>
 <button onclick="showTab('beg')" id="tab-beg" class="btn3 flex-1">🎒 Beg</button>
 <button onclick="showTab('bursa')" id="tab-bursa" class="btn3 flex-1">📈 Bursa</button>
 </div>
+
 <div id="page-map" class="px-3 space-y-3">
+<!-- MAP BETUL-BETUL BOLEH KLIK -->
 <div class="relative rounded-2xl overflow-hidden border-2 border-green-500">
-<img src="map.jpg" class="w-full h-[220px] object-cover">
-<div class="absolute inset-0 flex flex-col justify-between p-2 pointer-events-none">
-<div class="flex justify-between"><button onclick="openZone('Hutan')" class="pointer-events-auto btn3 text-xs">🌲 Hutan</button><button onclick="openZone('Lombong')" class="pointer-events-auto btn3 text-xs">⛏️ Lombong</button></div>
-<div class="flex justify-center"><button onclick="openZone('Bandar')" class="pointer-events-auto btn2 text-xs">🏙️ Bandar + Bursa</button></div>
-<div class="flex justify-between"><button onclick="openZone('Ladang')" class="pointer-events-auto btn3 text-xs">🌾 Ladang</button><button onclick="openZone('Laut')" class="pointer-events-auto btn3 text-xs">🌊 Laut</button></div>
+<img src="map.jpg" class="w-full h-[260px] object-cover">
+<!-- Hotspot ikut gambar: atas kiri = Hutan, atas kanan = Lombong, tengah = Bandar, bawah kiri = Ladang, bawah kanan = Laut -->
+<button onclick="openZone('Hutan')" id="hs-Hutan" class="hotspot" style="top:12%; left:8%">🌲 Hutan</button>
+<button onclick="openZone('Lombong')" id="hs-Lombong" class="hotspot" style="top:12%; right:8%">⛏️ Lombong</button>
+<button onclick="openZone('Bandar')" id="hs-Bandar" class="hotspot" style="top:42%; left:38%">🏙️ Bursa</button>
+<button onclick="openZone('Ladang')" id="hs-Ladang" class="hotspot" style="bottom:14%; left:8%">🌾 Ladang</button>
+<button onclick="openZone('Laut')" id="hs-Laut" class="hotspot" style="bottom:14%; right:8%">🌊 Laut</button>
 </div>
+<div class="text-center text-xs text-slate-300">👆 Klik bulatan kat map tu. Dia akan filter karakter ikut tempat.</div>
+
+<div id="zoneInfo" class="card">Semua tempat. Klik mana-mana bulatan kat map untuk filter.</div>
+<div class="flex gap-2">
+<button onclick="openZone('Semua')" class="btn3 flex-1 text-xs">Tunjuk Semua</button>
+<button onclick="showTab('bursa')" class="btn2 flex-1 text-xs">Pergi Bursa →</button>
 </div>
-<div id="zoneInfo" class="card">Pilih tempat kat map. Ladang = Padi & Jagung, Laut = Nelayan, Hutan = Kayu, Lombong = Besi.</div>
-<h3 class="font-bold text-lg">Karakter Kau (<span id="slotInfo"></span>)</h3>
+
+<h3 class="font-bold text-lg">Karakter Kat <span id="zoneTitle">Sini</span> (<span id="slotInfo"></span>)</h3>
 <div id="charList" class="space-y-3"></div>
 <button onclick="buySlot()" class="btn mt-1">+ Beli Slot Baru</button>
 <button onclick="testFinish()" class="w-full bg-red-500 text-white font-bold p-2 rounded-xl mt-2">[TEST] Siapkan Semua Segera</button>
 <button onclick="resetGame()" class="w-full text-xs text-slate-400 mt-2 underline">Reset Game</button>
 </div>
+
 <div id="page-beg" class="px-3 hidden">
 <h3 class="font-bold text-lg mb-2">Beg Kau</h3>
 <div id="invList" class="space-y-2"></div>
@@ -49,7 +64,7 @@ input{background:#0f172a; border:1px solid #334155; border-radius:10px; padding:
 </div>
 <div id="page-bursa" class="px-3 hidden">
 <h3 class="font-bold text-lg">Bursa Silvervale</h3>
-<p class="text-xs text-slate-300 mb-2">Cukai 2%. Bot beli pada Harga Lantai kalau takde orang beli.</p>
+<p class="text-xs text-slate-300 mb-2">Cukai 2%. Bot beli pada Harga Lantai.</p>
 <div id="bursaList" class="space-y-3"></div>
 <h3 class="font-bold mt-4">Transaksi Terakhir</h3>
 <div id="history" class="card text-xs space-y-1"></div>
@@ -74,22 +89,28 @@ const CHARS = {
  kayu:{name:"Pembalak Kayu", emoji:"🪵", img:"kayu.jpg", time:5400, yield:70, item:"Kayu", zone:"Hutan"},
  roti:{name:"Tukang Roti", emoji:"🍞", img:"roti.jpg", time:0, yield:20, item:"Roti", zone:"Bandar"}
 };
+const ZONE_DESC = {Ladang:"Ladang subur. Tanam Padi & Jagung kat sini.", Laut:"Jeti nelayan. Pasang jala, dapat Ikan.", Hutan:"Hutan tebal. Tebang Kayu kat sini.", Lombong:"Lombong besi. Gali Besi kat sini.", Bandar:"Bandar Silvervale. Tukang Roti & Bursa kat sini.", Semua:"Semua tempat."};
 const FLOOR = {Padi:1, Jagung:1, Ikan:2, Besi:2, Kayu:2, Roti:8};
 const ITEMS = ["Padi","Jagung","Ikan","Besi","Kayu","Roti"];
+let curZone = "Semua";
 let S = JSON.parse(localStorage.getItem("kartel_mvp")||"null");
-if(!S){
-  S={silver:100, level:1, xp:0, stamina:100, lastStam:Date.now(), inv:{}, slots:[], timers:{}, lastPrice:{Padi:1,Jagung:1,Ikan:2,Besi:2,Kayu:2,Roti:8}, orders:[], history:[], tutorial:0};
-  let keys=Object.keys(CHARS); let pick=[];
-  while(pick.length<3){let k=keys[Math.floor(Math.random()*keys.length)]; if(!pick.includes(k)) pick.push(k);}
-  S.pick=pick; S.needsPick=true; save();
-}
+if(!S){ S={silver:100, level:1, xp:0, stamina:100, lastStam:Date.now(), inv:{}, slots:[], timers:{}, lastPrice:{Padi:1,Jagung:1,Ikan:2,Besi:2,Kayu:2,Roti:8}, orders:[], history:[], tutorial:0}; let keys=Object.keys(CHARS); let pick=[]; while(pick.length<3){let k=keys[Math.floor(Math.random()*keys.length)]; if(!pick.includes(k)) pick.push(k);} S.pick=pick; S.needsPick=true; save(); }
 function save(){localStorage.setItem("kartel_mvp", JSON.stringify(S));}
 function xpNeed(){return S.level*100;}
 function addXP(n){S.xp+=n; while(S.xp>=xpNeed() && S.level<10){S.xp-=xpNeed(); S.level++; alert("Tahniah! Naik Level "+S.level+"!");} save(); render();}
 function regen(){ let now=Date.now(); let diff=Math.floor((now-S.lastStam)/180000); if(diff>0){S.stamina=Math.min(100,S.stamina+diff); S.lastStam=now; save();} }
 function fmt(s){if(s<=0) return "Siap!"; let h=Math.floor(s/3600), m=Math.floor(s%3600/60), ss=s%60; return (h?h+"j ":"")+m+"m "+ss+"s";}
 function showTab(t){ ["map","beg","bursa"].forEach(x=>{document.getElementById("page-"+x).classList.toggle("hidden", x!==t); document.getElementById("tab-"+x).classList.toggle("tab-active", x===t);}); }
-function openZone(z){ let list=Object.entries(CHARS).filter(([k,v])=>v.zone===z).map(([k,v])=>v.name).join(", "); document.getElementById("zoneInfo").innerHTML="<b>"+z+"</b><br><span class='text-xs'>Karakter kat sini: "+(list||"Tiada, ni Bandar untuk Bursa")+"</span>"; }
+function openZone(z){
+  curZone=z;
+  document.getElementById("curZone").innerText=z;
+  document.getElementById("zoneTitle").innerText=z;
+  document.querySelectorAll(".hotspot").forEach(b=>b.classList.remove("active"));
+  if(document.getElementById("hs-"+z)) document.getElementById("hs-"+z).classList.add("active");
+  if(z==="Bandar"){ document.getElementById("zoneInfo").innerHTML="<b>🏙️ Bandar</b><br><span class='text-xs'>"+ZONE_DESC[z]+"</span><br><button onclick=\"showTab('bursa')\" class='btn2 mt-2'>Buka Bursa Sekarang →</button>"; }
+  else { document.getElementById("zoneInfo").innerHTML="<b>"+z+"</b><br><span class='text-xs'>"+ZONE_DESC[z]+"</span>"; }
+  render();
+}
 function buySlot(){ if(S.slots.length>=3) return alert("Dah max 3 slot!"); let cost=[0,500,1000][S.slots.length]; if(S.silver<cost) return alert("Silver tak cukup! Perlu "+cost); S.silver-=cost; let keys=Object.keys(CHARS).filter(k=>!S.slots.includes(k)); let pick=[]; while(pick.length<Math.min(3,keys.length)){let k=keys[Math.floor(Math.random()*keys.length)]; if(!pick.includes(k)) pick.push(k);} S.pick=pick; S.needsPick=true; save(); render(); alert("Slot dibeli! Pilih karakter baru."); }
 function pickChar(k){ S.slots.push(k); S.needsPick=false; S.pick=[]; save(); render(); if(S.tutorial===0){alert("Tutorial: Tekan Tanam dulu!");} }
 function tanam(k){ if(S.timers[k]) return alert("Dah tanam, tunggu siap!"); let c=CHARS[k]; S.timers[k]={end:Date.now()+c.time*1000, bonus:0}; save(); render(); }
@@ -108,7 +129,11 @@ function render(){
   document.getElementById("silver").innerText=S.silver; document.getElementById("level").innerText=S.level; document.getElementById("stamina").innerText=S.stamina; document.getElementById("xp").innerText=S.xp; document.getElementById("xpneed").innerText=xpNeed(); document.getElementById("xpbar").style.width=Math.min(100,S.xp/xpNeed()*100)+"%"; document.getElementById("slotInfo").innerText=S.slots.length+"/3"; let totalInv=Object.values(S.inv).reduce((a,b)=>a+b,0); document.getElementById("begCount").innerText=totalInv;
   let cl=document.getElementById("charList");
   if(S.needsPick){ cl.innerHTML="<div class='card'><b>Pilih 1 Karakter:</b><div class='grid grid-cols-3 gap-2 mt-2'>"+S.pick.map(k=>"<button onclick=\"pickChar('"+k+"')\" class='bg-slate-700 rounded-xl p-2'><img src='"+CHARS[k].img+"' class='w-full h-24 object-cover rounded'><div class='text-xs font-bold mt-1'>"+CHARS[k].emoji+" "+CHARS[k].name+"</div><div class='text-[10px]'>"+CHARS[k].item+" • "+(CHARS[k].time/60)+" min</div></button>").join("")+"</div></div>"; }
-  else { if(S.slots.length===0) cl.innerHTML="<div class='card'>Takde karakter lagi.</div>"; else cl.innerHTML=S.slots.map(k=>{ let c=CHARS[k]; let t=S.timers[k]; let left=t?Math.max(0,Math.ceil((t.end-Date.now())/1000)):0; return "<div class='card flex gap-3'><img src='"+c.img+"' class='w-20 h-20 object-cover rounded-xl'><div class='flex-1'><b>"+c.emoji+" "+c.name+"</b><div class='text-xs'>Hasil: "+c.item+" • Masa: "+(c.time/60)+" min<br>Bonus Siram: "+((t&&t.bonus)?"+10%":"0%")+"</div>"+(t?"<div class='text-yellow-300 text-xs font-bold mt-1'>⏳ "+fmt(left)+"</div><div class='flex gap-2 mt-2'><button onclick=\"siram('"+k+"')\" class='btn3 flex-1 text-xs'>💧 Siram (5)</button><button onclick=\"tuai('"+k+"')\" class='btn2 flex-1 text-xs'>Tuai</button></div>":"<button onclick=\"tanam('"+k+"')\" class='btn mt-2'>Tanam</button>")+"</div></div>"; }).join(""); }
+  else {
+    let filtered = S.slots.filter(k=> curZone==="Semua" || CHARS[k].zone===curZone);
+    if(filtered.length===0) cl.innerHTML="<div class='card text-xs'>Takde karakter kat "+curZone+" lagi.<br>Kau ada karakter kat tempat lain. Tekan <b>Tunjuk Semua</b> atau beli slot baru.</div>";
+    else cl.innerHTML=filtered.map(k=>{ let c=CHARS[k]; let t=S.timers[k]; let left=t?Math.max(0,Math.ceil((t.end-Date.now())/1000)):0; return "<div class='card flex gap-3'><img src='"+c.img+"' class='w-20 h-20 object-cover rounded-xl'><div class='flex-1'><b>"+c.emoji+" "+c.name+"</b><div class='text-xs'>📍 "+c.zone+" • Hasil: "+c.item+" • Masa: "+(c.time/60)+" min<br>Bonus Siram: "+((t&&t.bonus)?"+10%":"0%")+"</div>"+(t?"<div class='text-yellow-300 text-xs font-bold mt-1'>⏳ "+fmt(left)+"</div><div class='flex gap-2 mt-2'><button onclick=\"siram('"+k+"')\" class='btn3 flex-1 text-xs'>💧 Siram (5)</button><button onclick=\"tuai('"+k+"')\" class='btn2 flex-1 text-xs'>Tuai</button></div>":"<button onclick=\"tanam('"+k+"')\" class='btn mt-2'>Tanam kat "+c.zone+"</button>")+"</div></div>"; }).join("");
+  }
   document.getElementById("invList").innerHTML = ITEMS.map(it=>"<div class='card flex justify-between'><span>"+it+" - <b>"+(S.inv[it]||0)+"</b></span><span class='text-xs'>Lantai: "+FLOOR[it]+"</span></div>").join("");
   document.getElementById("bursaList").innerHTML = ITEMS.map(it=>{ let sells=S.orders.filter(o=>o.item===it&&o.type==="sell"); let buys=S.orders.filter(o=>o.item===it&&o.type==="buy"); let bestAsk=sells.length?Math.min(...sells.map(o=>o.price)):"-"; let bestBid=buys.length?Math.max(...buys.map(o=>o.price)):"-"; return "<div class='card'><div class='flex justify-between'><b>"+it+"</b><span class='text-xs'>Last: "+S.lastPrice[it]+" | Bid: "+bestBid+" | Ask: "+bestAsk+"</span></div><div class='text-xs mt-1'>Ada dalam beg: "+(S.inv[it]||0)+" | Lantai Bot: "+FLOOR[it]+"</div><div class='flex gap-2 mt-2'><button onclick=\"openModal('"+it+"','sell')\" class='bg-red-500 flex-1 font-bold p-2 rounded-xl'>JUAL</button><button onclick=\"openModal('"+it+"','buy')\" class='bg-green-500 text-black flex-1 font-bold p-2 rounded-xl'>BELI</button></div></div>"; }).join("");
   document.getElementById("history").innerHTML = S.history.slice(0,10).map(h=>"<div>• "+h+"</div>").join("") || "Belum ada transaksi.";
